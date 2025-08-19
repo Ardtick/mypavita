@@ -244,17 +244,9 @@ export default function LoveQuestionnaire() {
                 className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
               >
                 Tidak 🙅🏻‍♂️
-                        </Button>
-                      </motion.div>
-                    </div>
-                  </div>
-                  {noMoves > 0 && (
-                
-                      Hehe… tombol "Tidak" suka malu-malu kucing 😆
-                    </p>
-                  )}
-                </div>
-              )}
+              </motion.button>
+            </div>
+          </div>
         )}
 
         {step === 4 && (
