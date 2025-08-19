@@ -10,7 +10,6 @@ export default function LoveQuestionnaire() {
   const [loveValue, setLoveValue] = useState(50);
   const [music, setMusic] = useState<HTMLAudioElement | null>(null);
   const [showEnding, setShowEnding] = useState(false);
-  const [musicEnabled, setMusicEnabled] = useState(false);
 
   const validNames = [
     "pavita",
@@ -88,8 +87,8 @@ export default function LoveQuestionnaire() {
   ];
 
   useEffect(() => {
-    if (step === 2 && !music && musicEnabled) {
-      // Using a romantic background music file
+    if (step === 2 && !music) {
+      // Auto-play romantic background music when reaching step 2
       const audio = new Audio("https://files.catbox.moe/7j1t0v.mp3");
       audio.loop = true;
       audio.volume = 0.3;
@@ -98,11 +97,7 @@ export default function LoveQuestionnaire() {
       });
       setMusic(audio);
     }
-  }, [step, music, musicEnabled]);
-
-  const enableMusic = () => {
-    setMusicEnabled(true);
-  };
+  }, [step, music]);
 
   const handleNameSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -211,20 +206,7 @@ export default function LoveQuestionnaire() {
               </p>
             </div>
 
-            {/* Music toggle button */}
-            <div className="mb-4">
-              <button
-                type="button"
-                onClick={enableMusic}
-                className={`text-sm px-4 py-2 rounded-full transition-all duration-300 ${
-                  musicEnabled 
-                    ? 'bg-green-100 text-green-700 border border-green-300' 
-                    : 'bg-gray-100 text-gray-600 border border-gray-300 hover:bg-pink-50 hover:text-pink-600'
-                }`}
-              >
-                {musicEnabled ? '🎵 Musik Aktif' : '🎵 Aktifkan Musik'}
-              </button>
-            </div>
+
 
             <form onSubmit={handleNameSubmit}>
               <div className="mb-4">
