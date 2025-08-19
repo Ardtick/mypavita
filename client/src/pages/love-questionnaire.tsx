@@ -51,6 +51,10 @@ export default function LoveQuestionnaire() {
 
   const handleNameSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) {
+      setError("JWB!!");
+      return;
+    }
     if (validNames.includes(name.toLowerCase())) {
       setError("");
       setStep(2);
@@ -61,6 +65,10 @@ export default function LoveQuestionnaire() {
 
   const handlePartnerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!partner.trim()) {
+      setError("JWB!!");
+      return;
+    }
     if (validPartners.includes(partner.toLowerCase())) {
       setError("");
       setStep(3);
