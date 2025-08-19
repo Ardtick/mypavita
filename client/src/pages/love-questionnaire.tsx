@@ -88,7 +88,9 @@ export default function LoveQuestionnaire() {
 
   useEffect(() => {
     if (step === 2 && !music) {
-      const audio = new Audio("https://files.catbox.moe/7j1t0v.mp3"); // Green Tea & Honey
+      const audio = new Audio(
+        "https://youtu.be/Xn64XCXBsoo?si=ywP6Sl-rJp9RTkg6",
+      ); // Green Tea & Honey
       audio.loop = true;
       audio.play().catch(() => {
         // Handle autoplay restrictions
@@ -141,7 +143,9 @@ export default function LoveQuestionnaire() {
           className="absolute text-pink-300 text-3xl"
           initial={{
             y: -50,
-            x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1200),
+            x:
+              Math.random() *
+              (typeof window !== "undefined" ? window.innerWidth : 1200),
             opacity: 0,
           }}
           animate={{
