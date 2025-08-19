@@ -19,52 +19,6 @@ export default function LoveQuestionnaire() {
     "papita rheanne",
     "pavita rheanne alastair",
     "papita rheanne alastair",
-    "pavita",
-    "papita",
-    "pavita rheanne",
-    "papita rheanne",
-    "pavita rheanne alastair",
-    "papita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita",
-    "papita",
-    "pavita rheanne",
-    "papita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita",
-    "papita",
-    "pavita rheanne",
-    "papita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita",
-    "papita",
-    "pavita rheanne",
-    "papita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita",
-    "papita",
-    "pavita rheanne",
-    "papita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
-    "pavita",
-    "papita",
-    "pavita rheanne",
-    "papita rheanne alastair",
-    "pavita rheanne",
-    "pavita rheanne alastair",
     "riona",
     "gienka",
     "irish",
@@ -76,21 +30,18 @@ export default function LoveQuestionnaire() {
     "heiu",
     "heru dewanto",
     "heiu dewanto",
-    "heru",
-    "heiu",
-    "heru dewanto",
-    "heiu dewanto",
     "stiven",
     "stiven cullen",
     "gohyong",
     "gohyong hotteok",
     "kang deni mujaer",
+    "juned",
   ];
 
   useEffect(() => {
     if (step === 2 && !music) {
       // Auto-play romantic background music when reaching step 2
-      const audio = new Audio("https://files.catbox.moe/7j1t0v.mp3");
+      const audio = new Audio("https://files.catbox.moe/l3gi5l.m4a");
       audio.loop = true;
       audio.volume = 0.3;
       audio.play().catch(() => {
@@ -110,7 +61,7 @@ export default function LoveQuestionnaire() {
       setError("");
       setStep(2);
     } else {
-      setError("Trverifkasi BKAN LUKH ORGNA!");
+      setError("Trverifkasi BKAN LUKH ORGNA!!!");
     }
   };
 
@@ -293,9 +244,17 @@ export default function LoveQuestionnaire() {
                 className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
               >
                 Tidak 🙅🏻‍♂️
-              </motion.button>
-            </div>
-          </div>
+                        </Button>
+                      </motion.div>
+                    </div>
+                  </div>
+                  {noMoves > 0 && (
+                
+                      Hehe… tombol "Tidak" suka malu-malu kucing 😆
+                    </p>
+                  )}
+                </div>
+              )}
         )}
 
         {step === 4 && (
