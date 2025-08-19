@@ -11,6 +11,7 @@ export default function LoveQuestionnaire() {
   const [music, setMusic] = useState<HTMLAudioElement | null>(null);
   const [showEnding, setShowEnding] = useState(false);
 
+
   const validNames = [
     "pavita",
     "papita",
@@ -109,7 +110,7 @@ export default function LoveQuestionnaire() {
       setError("");
       setStep(2);
     } else {
-      setError("Trverifkasi BKAN LUKH ORGNA! / Lukh BKAN trgetna!!!");
+      setError("Trverifkasi BKAN LUKH ORGNA!");
     }
   };
 
@@ -123,7 +124,7 @@ export default function LoveQuestionnaire() {
       setError("");
       setStep(3);
     } else {
-      setError("SAPA ITU?!! / ITU BKAN PCAL KM😤");
+      setError("SAPA ITU?!! ITU BUKAN PACAL KM😤");
     }
   };
 
@@ -199,10 +200,10 @@ export default function LoveQuestionnaire() {
             <div className="mb-6">
               <FaHeart className="text-pink-500 text-4xl mb-4 mx-auto" />
               <h1 className="text-2xl font-semibold text-gray-800 mb-2">
-                Siapa namamu?
+                Sp nmamu?
               </h1>
               <p className="text-gray-600 text-sm">
-                Masukkan nama lengkapmu dengan benar
+                msukan dngn bnar
               </p>
             </div>
 
@@ -224,7 +225,7 @@ export default function LoveQuestionnaire() {
                 type="submit"
                 className="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-500 hover:to-rose-500 transition-all duration-300 transform hover:scale-105 font-medium"
               >
-                Lanjut ➝
+                Neks ➝
               </button>
             </form>
           </div>
@@ -235,9 +236,9 @@ export default function LoveQuestionnaire() {
             <div className="mb-6">
               <div className="text-4xl mb-4">😍</div>
               <h1 className="text-2xl font-semibold text-gray-800 mb-2">
-                {name} pacalnya siapa ini?
+                {name} pacalna siapa nii?
               </h1>
-              <p className="text-gray-600 text-sm">Siapa orang spesialmu? ✨</p>
+              <p className="text-gray-600 text-sm">sebutkan nama si tamvan n pemberani itu ✨</p>
             </div>
 
             <form onSubmit={handlePartnerSubmit}>
@@ -256,7 +257,7 @@ export default function LoveQuestionnaire() {
                 type="submit"
                 className="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-500 hover:to-rose-500 transition-all duration-300 transform hover:scale-105 font-medium"
               >
-                Lanjut ➝
+                Next ➝
               </button>
             </form>
           </div>
