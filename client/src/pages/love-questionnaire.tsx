@@ -1,97 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Music4, PlayCircle, PauseCircle, Volume2, VolumeX, Sparkles, Send } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
-import { FaHeart } from "react-icons/fa";
 
-// Warna aksen utama
-const ACCENT = "from-pink-500 via-fuchsia-500 to-violet-500";
-// ==================================================
 
-// Utility untuk confetti ringan berbasis emoji ❤️ ✨
-const FloatingEmojis = ({ count = 18 }: { count?: number }) => {
-  const items = useMemo(() => {
-    const emojis = ["❤️", "💖", "💕", "💘", "✨", "💝", "💞"];
-    return Array.from({ length: count }, (_, i) => ({
-      id: i,
-      emoji: emojis[i % emojis.length],
-      left: Math.random() * 100,
-      duration: 8 + Math.random() * 6,
-      delay: Math.random() * 3,
-      size: 18 + Math.random() * 22,
-    }));
-  }, [count]);
-
-  return (
-    <div className="pointer-events-none fixed inset-0 overflow-  hidden">
-      {items.map((it) => (
-        <motion.div
-          key={it.id}
-          initial={{ y: "100vh", opacity: 0 }}
-          animate={{ y: -80, opacity: 1 }}
-          transition={{
-            duration: it.duration,
-            delay: it.delay,
-            repeat: Infinity,
-            repeatType: "loop"
-          }}
-          style={{
-            left: `${it.left}%`,
-            fontSize: it.size
-          }}
-          className="absolute"
-        >
-          {it.emoji}
-        </motion.div>
-      ))}
-    </div>
-  );
-};
-
-const StepWrapper = ({ children, keyName }: { children: React.ReactNode; keyName: string }) => (
-  <AnimatePresence mode="wait">
-    <motion.div
-      key={keyName}
-      initial={{ opacity: 0, y: 24, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -24, scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 120, damping: 16 }}
-      className="w-full"
-    >
-      {children}
-    </motion.div>
-  </AnimatePresence>
-);
-
-export default function LoveQuestionnaire() {
-  const [step, setStep] = useState(1);
-  const [name, setName] = useState("");
-  const [partner, setPartner] = useState("");
-  const [noPos, setNoPos] = useState({ x: 0, y: 0 });
-  const [noMoves, setNoMoves] = useState(0);
-  const [error, setError] = useState("");
-  const [loveValue, setLoveValue] = useState(50);
-  const [music, setMusic] = useState<HTMLAudioElement | null>(null);
-  const [showEnding, setShowEnding] = useState(false);
-
-  // Tombol "Tidak" menghindar
-  const dodge = () => {
-    const maxX = 160; // pixel
-    const maxY = 120;
-    const nx = (Math.random() * maxX - maxX / 2) | 0;
-    const ny = (Math.random() * maxY - maxY / 2) | 0;
-    setNoPos({ x: nx, y: ny });
-    setNoMoves((c) => c + 1);
-  };
-
-  const progress = Math.round(((step + 1) / 6) * 100);
-
-  return (
-    <div className={`min-h-screen text-white relative overflow-hidden bg-gradient-to-br ${ACCENT}`}>
-      <FloatingEmojis count={22} />
       
   const validNames = [
     "pavita",
@@ -309,22 +219,33 @@ export default function LoveQuestionnaire() {
               >
                 <FaHeart />
                 YA 💖
-              </button>
-
-              <motion.button
-                whileHover={{
-                  x: Math.random() * 100 - 50,
-                  y: Math.random() * 50 - 25,
-                }}
-                whileTap={{
-                  x: Math.random() * 150 - 75,
-                  y: Math.random() * 75 - 37.5,
-                }}
-                className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
-              >
-                TIDAK 🙅🏻‍♂️
-              </motion.button>
-            </div> 
+               <Button
+                  size="lg"
+                  onClick={() => {
+                    setSayang(true);
+                    setStep(3);
+                  }}
+                  className="rounded-2xl px-6 py-6 text-lg"
+                >
+                  YA 💘
+                </Button>
+                <motion.div
+                  style={{ translateX: noPos.x, translateY: noPos.y }}
+                  transition={{ type: "spring", stiffness: 200, damping: 12 }}
+                >
+                  <Button
+                    size="lg"
+                    variant="secondary"
+                    className="rounded-2xl px-6 py-6 text-lg bg-white/80 text-gray-900 hover:bg-white"
+                    onMouseEnter={dodge}
+                    onTouchStart={dodge}
+                    onClick={dodge}
+                  >
+                    TIDAK 🙈
+                  </Button>
+                </motion.div>
+              </div>
+            </div>
             {noMoves > 0 && (
               <p className="text-gray-600 text-sm mt-4">
                 Hehe… tombol "Tidak" suka malu-malu kucing 😆
@@ -332,6 +253,7 @@ export default function LoveQuestionnaire() {
             )}
           </div>
         )}
+
 
         {step === 4 && (
           <div>
@@ -413,32 +335,17 @@ export default function LoveQuestionnaire() {
                 Terima kasih sudah menjadi bagian terbaik dalam hidupku 💕
               </div>
 
-              <div className="flex justify-center gap-2 text-2xl">
-                <span className="animate-pulse-heart">💖</span>
-                <span
-                  className="animate-pulse-heart"
-                  style={{ animationDelay: "0.3s" }}
-                >
-                  💕
-                </span>
-                <span
-                  className="animate-pulse-heart"
-                  style={{ animationDelay: "0.6s" }}
-                >
-                  💗
-                </span>
-                <span
-                  className="animate-pulse-heart"
-                  style={{ animationDelay: "0.9s" }}
-                >
-                  💓
-                </span>
-              </div>
-            </div>
-            <Petals />
-          </div>
-        )}
+      {/* Background subtle patterns */}
+      <div className="absolute inset-0 -z-10 opacity-30 mix-blend-overlay" aria-hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
       </div>
-    </div>
-  );
-}
+      </div>
+      );
+      }
