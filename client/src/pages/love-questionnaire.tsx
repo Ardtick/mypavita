@@ -10,6 +10,7 @@ export default function LoveQuestionnaire() {
   const [loveValue, setLoveValue] = useState(50);
   const [music, setMusic] = useState<HTMLAudioElement | null>(null);
   const [showEnding, setShowEnding] = useState(false);
+  const [noButtonText, setNoButtonText] = useState("Tidak 🙅🏻‍♂️");
 
   const validNames = [
     "pavita", "papita", "pavita rheanne", "papita rheanne",
@@ -82,6 +83,24 @@ export default function LoveQuestionnaire() {
     if (value < 60) return "Lumayan sayang nih 😊";
     if (value < 80) return "Cinta yang mendalam! 💕";
     return "Cinta sejati! 💖✨";
+  };
+
+  const noButtonTexts = [
+    "Tidak 🙅🏻‍♂️",
+    "Yakin tidak? 🤨",
+    "Masa sih tidak? 😏",
+    "Bohong nih! 😤",
+    "Gak mungkin! 🙄",
+    "Pasti sayang! 😜",
+    "Jangan bohong! 😠",
+    "Udah ketauan! 🕵️",
+    "Ngaku aja! 😆",
+    "Pasti cinta! 💕"
+  ];
+
+  const handleNoClick = () => {
+    const randomText = noButtonTexts[Math.floor(Math.random() * noButtonTexts.length)];
+    setNoButtonText(randomText);
   };
 
   const Petals = () => (
