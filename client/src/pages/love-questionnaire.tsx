@@ -1,0 +1,304 @@
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { FaHeart } from "react-icons/fa";
+
+export default function LoveQuestionnaire() {
+  const [step, setStep] = useState(1);
+  const [name, setName] = useState("");
+  const [partner, setPartner] = useState("");
+  const [error, setError] = useState("");
+  const [loveValue, setLoveValue] = useState(50);
+  const [music, setMusic] = useState<HTMLAudioElement | null>(null);
+  const [showEnding, setShowEnding] = useState(false);
+
+  const validNames = [
+    "pavita", "papita", "pavita rheanne", "papita rheanne",
+    "pavita rheanne alastair", "papita rheanne alastair",
+    "pavita", "papita", "pavita rheanne", "papita rheanne",
+    "pavita rheanne alastair", "papita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita", "papita", "pavita rheanne", "papita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita", "papita", "pavita rheanne", "papita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita", "papita", "pavita rheanne", "papita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita", "papita", "pavita rheanne", "papita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair", "pavita rheanne", "pavita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair",
+    "pavita", "papita", "pavita rheanne", "papita rheanne alastair",
+    "pavita rheanne", "pavita rheanne alastair"
+  ];
+
+  const validPartners = [
+    "heru", "heiu", "heru dewanto", "heiu dewanto",
+    "heru", "heiu", "heru dewanto", "heiu dewanto"
+  ];
+
+  useEffect(() => {
+    if (step === 2 && !music) {
+      const audio = new Audio("https://files.catbox.moe/7j1t0v.mp3"); // Green Tea & Honey
+      audio.loop = true;
+      audio.play().catch(() => {
+        // Handle autoplay restrictions
+        console.log("Autoplay blocked, user interaction required");
+      });
+      setMusic(audio);
+    }
+  }, [step, music]);
+
+  const handleNameSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (validNames.includes(name.toLowerCase())) {
+      setError("");
+      setStep(2);
+    } else {
+      setError("Trverifkasi BKAN LUKH ORGNA! / Lukh BKAN trgetna!!!");
+    }
+  };
+
+  const handlePartnerSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (validPartners.includes(partner.toLowerCase())) {
+      setError("");
+      setStep(3);
+    } else {
+      setError("SAPA ITU?!! / ITU BKAN PCAL KM😤");
+    }
+  };
+
+  const getLoveMessage = (value: number) => {
+    if (value < 30) return "Hmm... bisa lebih sayang lagi 🤔";
+    if (value < 60) return "Lumayan sayang nih 😊";
+    if (value < 80) return "Cinta yang mendalam! 💕";
+    return "Cinta sejati! 💖✨";
+  };
+
+  const Petals = () => (
+    <div className="pointer-events-none fixed inset-0 overflow-hidden z-50">
+      {[...Array(20)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute text-pink-300 text-3xl"
+          initial={{
+            y: -50,
+            x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1200),
+            opacity: 0
+          }}
+          animate={{
+            y: typeof window !== 'undefined' ? window.innerHeight + 50 : 800,
+            opacity: 1
+          }}
+          transition={{
+            duration: 8 + Math.random() * 5,
+            repeat: Infinity,
+            delay: Math.random() * 5,
+          }}
+        >
+          {Math.random() > 0.5 ? '🌸' : '🌺'}
+        </motion.div>
+      ))}
+    </div>
+  );
+
+  const BackgroundHearts = () => (
+    <div className="fixed inset-0 pointer-events-none z-0">
+      <div className="absolute top-10 left-10 text-pink-200 text-2xl animate-pulse-heart">💕</div>
+      <div className="absolute top-20 right-20 text-rose-200 text-xl animate-pulse-heart" style={{ animationDelay: '0.5s' }}>💖</div>
+      <div className="absolute bottom-20 left-20 text-pink-200 text-lg animate-pulse-heart" style={{ animationDelay: '1s' }}>💗</div>
+      <div className="absolute bottom-10 right-10 text-rose-200 text-2xl animate-pulse-heart" style={{ animationDelay: '1.5s' }}>💓</div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 via-rose-100 to-pink-200 text-gray-800 p-4 relative overflow-hidden">
+      <BackgroundHearts />
+      
+      <div className="max-w-md w-full bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 text-center relative z-10">
+        {step === 1 && (
+          <div>
+            <div className="mb-6">
+              <FaHeart className="text-pink-500 text-4xl mb-4 mx-auto" />
+              <h1 className="text-2xl font-semibold text-gray-800 mb-2">Siapa namamu?</h1>
+              <p className="text-gray-600 text-sm">Masukkan nama lengkapmu dengan benar</p>
+            </div>
+            
+            <form onSubmit={handleNameSubmit}>
+              <div className="mb-4">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Ketik namamu di sini..."
+                  className="w-full border-2 border-pink-200 focus:border-pink-400 focus:outline-none p-3 rounded-xl mb-3 text-center font-medium transition-all duration-300 hover:border-pink-300"
+                />
+                {error && <p className="text-red-500 text-sm">{error}</p>}
+              </div>
+              
+              <button
+                type="submit"
+                className="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-500 hover:to-rose-500 transition-all duration-300 transform hover:scale-105 font-medium"
+              >
+                Lanjut ➝
+              </button>
+            </form>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div>
+            <div className="mb-6">
+              <div className="text-4xl mb-4">😍</div>
+              <h1 className="text-2xl font-semibold text-gray-800 mb-2">
+                {name} pacalnya siapa ini?
+              </h1>
+              <p className="text-gray-600 text-sm">Siapa orang spesialmu? ✨</p>
+            </div>
+            
+            <form onSubmit={handlePartnerSubmit}>
+              <div className="mb-4">
+                <input
+                  type="text"
+                  value={partner}
+                  onChange={(e) => setPartner(e.target.value)}
+                  placeholder="Nama pacarmu..."
+                  className="w-full border-2 border-pink-200 focus:border-pink-400 focus:outline-none p-3 rounded-xl mb-3 text-center font-medium transition-all duration-300 hover:border-pink-300"
+                />
+                {error && <p className="text-red-500 text-sm">{error}</p>}
+              </div>
+              
+              <button
+                type="submit"
+                className="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-500 hover:to-rose-500 transition-all duration-300 transform hover:scale-105 font-medium"
+              >
+                Lanjut ➝
+              </button>
+            </form>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div>
+            <div className="mb-8">
+              <div className="text-4xl mb-4">❓</div>
+              <h1 className="text-2xl font-semibold text-gray-800 mb-4">
+                {name} sayang {partner} gak?
+              </h1>
+            </div>
+            
+            <div className="flex justify-center gap-6">
+              <button
+                onClick={() => setStep(4)}
+                className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-600 hover:to-rose-600 transition-all duration-300 transform hover:scale-105 font-medium flex items-center gap-2"
+              >
+                <FaHeart />
+                Ya 💖
+              </button>
+              
+              <motion.button
+                whileHover={{
+                  x: Math.random() * 100 - 50,
+                  y: Math.random() * 50 - 25
+                }}
+                className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
+              >
+                Tidak 🙅🏻‍♂️
+              </motion.button>
+            </div>
+          </div>
+        )}
+
+        {step === 4 && (
+          <div>
+            <div className="mb-8">
+              <div className="text-4xl mb-4">💓</div>
+              <h1 className="text-2xl font-semibold text-gray-800 mb-6">
+                Seberapa sayang {name} sama {partner}?
+              </h1>
+            </div>
+            
+            <div className="mb-8">
+              <div className="relative mb-4">
+                <input
+                  type="range"
+                  min="1"
+                  max="100"
+                  value={loveValue}
+                  onChange={(e) => setLoveValue(parseInt(e.target.value))}
+                  className="w-full h-3 bg-pink-200 rounded-lg appearance-none cursor-pointer love-slider"
+                />
+              </div>
+              
+              <div className="text-center">
+                <span className="text-4xl font-bold text-pink-500">{loveValue}</span>
+                <span className="text-2xl text-pink-400">%</span>
+                <div className="mt-2 text-gray-600">
+                  <span>{getLoveMessage(loveValue)}</span>
+                </div>
+              </div>
+            </div>
+            
+            <button
+              onClick={() => setStep(5)}
+              className="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-500 hover:to-rose-500 transition-all duration-300 transform hover:scale-105 font-medium"
+            >
+              Submit ✨
+            </button>
+          </div>
+        )}
+
+        {step === 5 && (
+          <div>
+            <div className="mb-8">
+              <div className="text-6xl mb-4">💕</div>
+              <h1 className="text-xl font-semibold text-gray-800 mb-6 leading-relaxed">
+                aku lebih sayang kamu disetiap helaan napasku🧎🏻‍♂️
+              </h1>
+              <div className="text-gray-600 text-sm mb-4">
+                Kamu adalah segalanya untukku... ✨
+              </div>
+            </div>
+            
+            <button
+              onClick={() => setShowEnding(true)}
+              className="flex items-center justify-center gap-3 bg-gradient-to-r from-red-500 to-pink-500 text-white px-8 py-4 rounded-full shadow-lg hover:from-red-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 font-medium mx-auto animate-pulse-heart"
+            >
+              <FaHeart className="text-2xl" />
+              Klik ini sayang ❤️
+            </button>
+          </div>
+        )}
+
+        {showEnding && (
+          <div className="relative">
+            <div className="mb-6">
+              <h1 className="text-3xl font-bold text-gray-800 mb-6 leading-tight">
+                Happy 10th Month Sayang 🤍
+              </h1>
+              
+              <img
+                src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600"
+                alt="Romantic anniversary celebration"
+                className="rounded-2xl shadow-lg mx-auto mb-6 w-full max-w-sm"
+              />
+              
+              <div className="text-gray-600 text-lg mb-4">
+                Terima kasih sudah menjadi bagian terbaik dalam hidupku 💕
+              </div>
+              
+              <div className="flex justify-center gap-2 text-2xl">
+                <span className="animate-pulse-heart">💖</span>
+                <span className="animate-pulse-heart" style={{ animationDelay: '0.3s' }}>💕</span>
+                <span className="animate-pulse-heart" style={{ animationDelay: '0.6s' }}>💗</span>
+                <span className="animate-pulse-heart" style={{ animationDelay: '0.9s' }}>💓</span>
+              </div>
+            </div>
+            <Petals />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
