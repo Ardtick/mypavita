@@ -202,7 +202,8 @@ export default function LoveQuestionnaire() {
                   x: Math.random() * 100 - 50,
                   y: Math.random() * 50 - 25
                 }}
-                className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
+                className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium pointer-events-none"
+                disabled
               >
                 Tidak 🙅🏻‍♂️
               </motion.button>
