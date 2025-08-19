@@ -10,7 +10,6 @@ export default function LoveQuestionnaire() {
   const [loveValue, setLoveValue] = useState(50);
   const [music, setMusic] = useState<HTMLAudioElement | null>(null);
   const [showEnding, setShowEnding] = useState(false);
-  const [noButtonText, setNoButtonText] = useState("Tidak 🙅🏻‍♂️");
 
   const validNames = [
     "pavita", "papita", "pavita rheanne", "papita rheanne",
@@ -85,23 +84,7 @@ export default function LoveQuestionnaire() {
     return "Cinta sejati! 💖✨";
   };
 
-  const noButtonTexts = [
-    "Tidak 🙅🏻‍♂️",
-    "Yakin tidak? 🤨",
-    "Masa sih tidak? 😏",
-    "Bohong nih! 😤",
-    "Gak mungkin! 🙄",
-    "Pasti sayang! 😜",
-    "Jangan bohong! 😠",
-    "Udah ketauan! 🕵️",
-    "Ngaku aja! 😆",
-    "Pasti cinta! 💕"
-  ];
 
-  const handleNoClick = () => {
-    const randomText = noButtonTexts[Math.floor(Math.random() * noButtonTexts.length)];
-    setNoButtonText(randomText);
-  };
 
   const Petals = () => (
     <div className="pointer-events-none fixed inset-0 overflow-hidden z-50">
@@ -225,7 +208,6 @@ export default function LoveQuestionnaire() {
               </button>
               
               <motion.button
-                onClick={handleNoClick}
                 whileHover={{
                   x: Math.random() * 100 - 50,
                   y: Math.random() * 50 - 25
@@ -236,7 +218,7 @@ export default function LoveQuestionnaire() {
                 }}
                 className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
               >
-                {noButtonText}
+                Tidak 🙅🏻‍♂️
               </motion.button>
             </div>
           </div>
