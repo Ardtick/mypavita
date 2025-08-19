@@ -1,17 +1,98 @@
-import { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Music4, PlayCircle, PauseCircle, Volume2, VolumeX, Sparkles, Send } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
 import { FaHeart } from "react-icons/fa";
+
+// Warna aksen utama
+const ACCENT = "from-pink-500 via-fuchsia-500 to-violet-500";
+// ==================================================
+
+// Utility untuk confetti ringan berbasis emoji ❤️ ✨
+const FloatingEmojis = ({ count = 18 }: { count?: number }) => {
+  const items = useMemo(() => {
+    const emojis = ["❤️", "💖", "💕", "💘", "✨", "💝", "💞"];
+    return Array.from({ length: count }, (_, i) => ({
+      id: i,
+      emoji: emojis[i % emojis.length],
+      left: Math.random() * 100,
+      duration: 8 + Math.random() * 6,
+      delay: Math.random() * 3,
+      size: 18 + Math.random() * 22,
+    }));
+  }, [count]);
+
+  return (
+    <div className="pointer-events-none fixed inset-0 overflow-  hidden">
+      {items.map((it) => (
+        <motion.div
+          key={it.id}
+          initial={{ y: "100vh", opacity: 0 }}
+          animate={{ y: -80, opacity: 1 }}
+          transition={{
+            duration: it.duration,
+            delay: it.delay,
+            repeat: Infinity,
+            repeatType: "loop"
+          }}
+          style={{
+            left: `${it.left}%`,
+            fontSize: it.size
+          }}
+          className="absolute"
+        >
+          {it.emoji}
+        </motion.div>
+      ))}
+    </div>
+  );
+};
+
+const StepWrapper = ({ children, keyName }: { children: React.ReactNode; keyName: string }) => (
+  <AnimatePresence mode="wait">
+    <motion.div
+      key={keyName}
+      initial={{ opacity: 0, y: 24, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -24, scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 120, damping: 16 }}
+      className="w-full"
+    >
+      {children}
+    </motion.div>
+  </AnimatePresence>
+);
 
 export default function LoveQuestionnaire() {
   const [step, setStep] = useState(1);
   const [name, setName] = useState("");
   const [partner, setPartner] = useState("");
+  const [noPos, setNoPos] = useState({ x: 0, y: 0 });
+  const [noMoves, setNoMoves] = useState(0);
   const [error, setError] = useState("");
   const [loveValue, setLoveValue] = useState(50);
   const [music, setMusic] = useState<HTMLAudioElement | null>(null);
   const [showEnding, setShowEnding] = useState(false);
 
+  // Tombol "Tidak" menghindar
+  const dodge = () => {
+    const maxX = 160; // pixel
+    const maxY = 120;
+    const nx = (Math.random() * maxX - maxX / 2) | 0;
+    const ny = (Math.random() * maxY - maxY / 2) | 0;
+    setNoPos({ x: nx, y: ny });
+    setNoMoves((c) => c + 1);
+  };
 
+  const progress = Math.round(((step + 1) / 6) * 100);
+
+  return (
+    <div className={`min-h-screen text-white relative overflow-hidden bg-gradient-to-br ${ACCENT}`}>
+      <FloatingEmojis count={22} />
+      
   const validNames = [
     "pavita",
     "papita",
@@ -153,12 +234,8 @@ export default function LoveQuestionnaire() {
               <h1 className="text-2xl font-semibold text-gray-800 mb-2">
                 Sp nmamu?
               </h1>
-              <p className="text-gray-600 text-sm">
-                msukan dngn bnar
-              </p>
+              <p className="text-gray-600 text-sm">msukan dngn bnar</p>
             </div>
-
-
 
             <form onSubmit={handleNameSubmit}>
               <div className="mb-4">
@@ -189,7 +266,9 @@ export default function LoveQuestionnaire() {
               <h1 className="text-2xl font-semibold text-gray-800 mb-2">
                 {name} pacalna siapa nii?
               </h1>
-              <p className="text-gray-600 text-sm">sebutkan nama si tamvan n pemberani itu ✨</p>
+              <p className="text-gray-600 text-sm">
+                sebutkan nama si tamvan n pemberani itu ✨
+              </p>
             </div>
 
             <form onSubmit={handlePartnerSubmit}>
@@ -229,7 +308,7 @@ export default function LoveQuestionnaire() {
                 className="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full shadow-lg hover:from-pink-600 hover:to-rose-600 transition-all duration-300 transform hover:scale-105 font-medium flex items-center gap-2"
               >
                 <FaHeart />
-                Ya 💖
+                YA 💖
               </button>
 
               <motion.button
@@ -243,9 +322,14 @@ export default function LoveQuestionnaire() {
                 }}
                 className="bg-gray-300 text-gray-700 px-8 py-3 rounded-full shadow-lg hover:bg-gray-400 transition-all duration-300 font-medium"
               >
-                Tidak 🙅🏻‍♂️
+                TIDAK 🙅🏻‍♂️
               </motion.button>
-            </div>
+            </div> 
+            {noMoves > 0 && (
+              <p className="text-gray-600 text-sm mt-4">
+                Hehe… tombol "Tidak" suka malu-malu kucing 😆
+              </p>
+            )}
           </div>
         )}
 
